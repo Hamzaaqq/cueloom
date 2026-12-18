@@ -5,11 +5,11 @@
 
 **Turn a recording into bilingual subtitles without uploading it.** Draft captions with Whisper, correct them against the audio, and translate them with OPUS-MT. Export SRT or WebVTT for your video player. CueLoom is free and open source.
 
-**[Try CueLoom](https://hamzaaqq.github.io/cueloom/)** · **[Windows x64](https://github.com/Hamzaaqq/cueloom/releases/download/v0.2.0/CueLoom-Windows-x64.zip)** · [Download the demo video](https://github.com/Hamzaaqq/cueloom/releases/download/v0.2.0/CueLoom-demo.mp4) · [Offline editor](https://hamzaaqq.github.io/cueloom/CueLoom.zip)
+**[Try CueLoom](https://hamzaaqq.github.io/cueloom/)** · **[Windows x64](https://github.com/Hamzaaqq/cueloom/releases/download/v0.2.0/CueLoom-Windows-x64.zip)** · **[Watch the 30-second demo](https://hamzaaqq.github.io/cueloom/demo.html)** · [Offline editor](https://hamzaaqq.github.io/cueloom/CueLoom.zip)
 
 [English](docs/editor.md) · [العربية](docs/ar.md) · [Français](docs/fr.md) · [Español](docs/es.md)
 
-![The offline studio with the Atlas Express sample, playback timeline and editable captions](docs/editor.png)
+![The web studio with the Atlas Express sample, playback timeline and editable captions](docs/editor.png)
 
 ## Try it without a video
 

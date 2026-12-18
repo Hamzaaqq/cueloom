@@ -14,6 +14,8 @@ def stage():
     OUTPUT.mkdir(exist_ok=False, parents=True)
     for name in ASSETS:
         shutil.copyfile(WEB / name, OUTPUT / name)
+    for name in ("demo.html", "demo.vtt", "CueLoom-demo.mp4"):
+        shutil.copyfile(ROOT / "docs" / name, OUTPUT / name)
     shutil.copytree(WEB / "vendor", OUTPUT / "vendor")
     with ZipFile(OUTPUT / "CueLoom.zip", "w") as archive:
         archive.writestr(ZipInfo("CueLoom.html"), bundle().encode("utf-8"), compress_type=ZIP_DEFLATED)
