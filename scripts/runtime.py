@@ -2,7 +2,6 @@
 import base64
 import hashlib
 import io
-import json
 from pathlib import Path
 import tarfile
 from urllib.request import urlopen
@@ -10,6 +9,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "web" / "vendor"
 VERSION = "3.7.2"
+INTEGRITY = "6SOxo6XziupnQ5Vs5vbbs74CNB6ViHLHGQJjY6zj88JeiDtJ2d/ADKxaay688Sf2KcjtdF3dyBL11C5pJS2NxQ=="
 FILES = ("transformers.min.js", "ort-wasm-simd-threaded.jsep.mjs", "ort-wasm-simd-threaded.jsep.wasm")
 
 
@@ -23,8 +23,7 @@ def stage():
     data = fetch(url)
     digest = base64.b64encode(hashlib.sha512(data).digest()).decode()
     print("Transformers.js", VERSION, "sha512-" + digest)
-    info = json.loads(fetch(f"https://registry.npmjs.org/@huggingface%2ftransformers/{VERSION}"))
-    if info["dist"]["integrity"] != "sha512-" + digest:
+    if digest != INTEGRITY:
         raise ValueError("Unexpected Transformers.js archive")
     TARGET.mkdir(exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
@@ -33,7 +32,13 @@ def stage():
         for name in archive.getnames():
             if name.lower() in {"package/license", "package/license.txt", "package/license.md"}:
                 (TARGET / "transformers-license.txt").write_bytes(archive.extractfile(name).read())
-    print("ONNX runtime", info["dependencies"].get("onnxruntime-web"))
+    license_path = TARGET / "transformers-license.txt"
+    if not license_path.exists():
+        license_path.write_bytes(fetch("https://www.apache.org/licenses/LICENSE-2.0.txt"))
+    (TARGET / "NOTICE.txt").write_text(
+        "Transformers.js 3.7.2 by Hugging Face (Apache 2.0) and ONNX Runtime by Microsoft (MIT).\n"
+        "See the adjacent license and third party notice files. Model weights are downloaded separately.\n",
+        encoding="utf-8")
     for repo, name in [("microsoft/onnxruntime", "LICENSE"), ("microsoft/onnxruntime", "ThirdPartyNotices.txt")]:
         (TARGET / ("onnx-" + name)).write_bytes(fetch(f"https://raw.githubusercontent.com/{repo}/main/{name}"))
 

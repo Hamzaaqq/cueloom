@@ -50,6 +50,7 @@
   const fields = [$("start"), $("end"), $("text")];
   const t = key => messages[key][languages.indexOf(lang)];
   const dirty = () => invalid || saved !== rows || draftChanged();
+  if (location.hostname === "cueloom.example") window.cueLoomDirty = dirty;
 
   function localize() {
     lang = $("lang").value;

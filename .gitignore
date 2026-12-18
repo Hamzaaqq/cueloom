@@ -14,3 +14,4 @@ build/
 web/vendor/
 windows/bin/
 windows/obj/
+windows/app.ico

@@ -79,6 +79,9 @@ def run(url):
         page.click("#undo")
         expect(page.locator("#filename")).to_have_text("Atlas Express.srt")
         page.click("#redo")
+        page.fill("#text", "The first train leaves at sunrise.\nWe cross the valley in silence.")
+        page.locator("#text").blur()
+        shot("04-edited")
         page.click("#ai")
         page.select_option("#aiMode", "translate")
         page.select_option("#aiPair", "en-fr")
@@ -98,6 +101,28 @@ def run(url):
         assert content.startswith("WEBVTT") and "-->" in content
         print("Generated", content[:300])
         page.click("#undo")
+        # Exercise the remaining directions, including replacement and RTL input.
+        for pair, source in [
+            ("fr-en", "Le train part demain."),
+            ("en-ar", "The train leaves tomorrow."),
+            ("ar-en", "يغادر القطار غدًا."),
+            ("en-es", "The train leaves tomorrow."),
+            ("es-en", "El tren sale mañana."),
+        ]:
+            print("Checking pair", pair)
+            page.fill("#text", source)
+            page.click("#ai")
+            page.select_option("#aiMode", "translate")
+            page.select_option("#aiPair", pair)
+            page.uncheck("#aiKeep")
+            generate()
+            page.click("#aiApply")
+            text = page.input_value("#text")
+            assert text.strip() and text != source and source not in text, text
+            if pair.endswith("-ar"):
+                assert re.search(r"[\u0600-\u06ff]", text), text
+            page.click("#undo")
+            expect(page.locator("#text")).to_have_value(source)
         assert not errors, errors
         assert not sent, sent
         browser.close()

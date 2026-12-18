@@ -62,7 +62,6 @@ self.onmessage = async ({data}) => {
     post("result", data.mode === "speech" ? await transcribe(data) : await translate(data));
   } catch (error) {
     // Never put media, text, stack traces or signed URLs in error responses.
-    console.error("Inference", error.name, String(error.message).replace(/https?:\/\/\S+/g, "[URL]").slice(0, 170));
     post("failure", {reason:error.name});
   }
 };
