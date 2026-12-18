@@ -16,7 +16,7 @@ Fork the repository, create a branch and make one focused change. The editor ope
 | Area | Command |
 | --- | --- |
 | Python 3.10+ | `python -m unittest discover -s tests -p "test_python*.py"` |
-| Node.js 22+ | `node --test tests/editor.test.cjs` |
+| Node.js 22+ | `node --test tests/*.test.cjs` |
 | C++17 | `make native-test` |
 | All three | `make test` |
 | Standalone HTML | `python scripts/portable.py` |
@@ -31,6 +31,12 @@ python scripts/browser_test.py
 ```
 
 If you already have a compatible Chromium build, set the `CHROMIUM` environment variable to its executable. Set `CAPTURE=1` only when updating screenshots. Review the changes to the sample preview before committing it.
+
+## Optional model and Windows checks
+
+Run `python scripts/runtime.py` to verify and stage the runtime, then `python -m http.server 8000 --bind 127.0.0.1 --directory web`. Visit <http://127.0.0.1:8000/>. Opening the HTML file directly hides the AI controls.
+
+With Playwright Chromium, FFmpeg with Flite, and rsvg-convert installed, run `python scripts/inference_test.py` to exercise speech, all six translation directions, undo and export. This separate test downloads real models and can use over a gigabyte of data. It uses synthetic speech. For desktop development see [Windows builds](docs/windows.md#build-from-source).
 
 ## Before opening a pull request
 

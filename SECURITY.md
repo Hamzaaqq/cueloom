@@ -8,7 +8,8 @@ Include the affected commit, operating system, browser or runtime, and the small
 
 - Use copies of recordings when editing. Confirm exported subtitles open before discarding a working copy.
 - Treat downloaded HTML as executable code. Obtain the offline build from the project or build it locally with `python scripts/portable.py`.
-- CueLoom processes files locally. Opening the hosted editor still sends normal page requests to GitHub Pages.
+- CueLoom processes files locally. Opening the hosted editor still sends normal page requests to GitHub Pages. Generating a draft requests model files from Hugging Face and its download hosts. See [network behavior](docs/ai.md#what-goes-over-the-network).
+- The Windows package is unsigned. Verify the release checksum and keep WebView2 updated. Use the offline HTML build for disconnected manual editing.
 - Subtitle text is displayed as text in the editor. Other renderers can interpret markup differently. Avoid inserting untrusted captions into HTML.
 - Use the CLI with ordinary user privileges. The CLI's `--force` option can replace a file. Shell redirection can overwrite an existing path even without that flag.
 

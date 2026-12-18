@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how CueLoom turns a recording into bilingual subtitles in this 30-second tutorial.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; img-src 'self'; base-uri 'none'">
+  <title>From speech to bilingual subtitles · CueLoom</title>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0; background:#f5f7f3; color:#103832; font:1.04rem/1.55 system-ui,sans-serif}
+    main {width:min(100% - 2rem, 62rem); margin:auto; padding:1.3rem 0 3rem}
+    header,nav {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.7rem}
+    header {padding-bottom:1rem; border-bottom:1px solid #cad9cd}
+    header b {font-size:1.5rem; letter-spacing:-.05em}
+    a {color:inherit; text-underline-offset:.22em; font-weight:600}
+    a:focus-visible, summary:focus-visible {outline:3px solid #007b52; outline-offset:4px}
+    .button {border-radius:.65rem; padding:.68rem 1.1rem; background:#123e35; color:white; text-decoration:none}
+    .button:hover {color:#dcf77b}
+    h1 {font-size:clamp(1.65rem,4.5vw,2.85rem); line-height:1.08; margin:.5rem 0 1.25rem; letter-spacing:-.045em}
+    p {margin:1.4rem 0 0; font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; font-weight:bold; color:#4b6a61}
+    video {width:100%; display:block; background:#0c302d; border-radius:.8rem; aspect-ratio:16/9}
+    nav {padding:1rem 0}
+    details {border-top:1px solid #cad9cd; padding-top:1rem; max-width:76ch}
+    summary {cursor:pointer; font-weight:600}
+    li {margin:.65em 0}
+  </style>
+</head>
+<body>
+  <main>
+    <header><b>CueLoom</b><a class="button" href="./index.html">Open the editor →</a></header>
+    <p>Walkthrough · 30 seconds</p>
+    <h1>From speech to bilingual subtitles</h1>
+    <video controls playsinline preload="metadata" aria-label="Draft, correct and translate a train recording">
+      <source src="CueLoom-demo.mp4" type="video/mp4">
+      <track kind="captions" label="English" srclang="en" src="demo.vtt">
+      <a href="CueLoom-demo.mp4">Download the video</a>
+    </video>
+    <nav aria-label="Resources">
+      <a href="CueLoom-demo.mp4" download>Download MP4</a>
+      <a href="https://github.com/Hamzaaqq/cueloom/blob/main/docs/ai.md">AI guide</a>
+      <a href="https://github.com/Hamzaaqq/cueloom">Source on GitHub</a>
+    </nav>
+    <details>
+      <summary>Read the walkthrough</summary>
+      <ol>
+        <li>Open a short recording in CueLoom. Choose <strong>AI → Transcribe media</strong>, select the spoken language and generate a draft. The first run downloads a model.</li>
+        <li>Check the draft against the audio. Whisper heard “its sunrise”. Apply the draft and correct that phrase to “at sunrise”.</li>
+        <li>Place the cursor between sentences and choose <strong>Split</strong>.</li>
+        <li>Select <strong>AI → Translate subtitles</strong>, choose English to French and keep the original text above each translation. Generate, review and apply the draft.</li>
+        <li>Play back the clip. Over soft music, a voice says “The first train leaves at sunrise. We cross the valley in silence.” The French subtitles read <span lang="fr">« Le premier train part au lever du soleil. Nous traversons la vallée en silence. »</span></li>
+        <li>Choose <strong>Export</strong>, select SRT or WebVTT and download your file.</li>
+      </ol>
+    </details>
+  </main>
+</body>
+</html>

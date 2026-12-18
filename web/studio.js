@@ -45,11 +45,12 @@
   let filename = "Atlas Express.srt", flagged = new Map(), filtered = [];
   let past = [], future = [], invalid = false, toastTimer;
   let playing = false, now = 0, duration = 0, previousFrame = 0, frameID = 0;
-  let media = null, peaks = null, loading = 0;
+  let media = null, sourceMedia = null, peaks = null, loading = 0;
   const video = $("video");
   const fields = [$("start"), $("end"), $("text")];
   const t = key => messages[key][languages.indexOf(lang)];
   const dirty = () => invalid || saved !== rows || draftChanged();
+  if (location.hostname === "cueloom.example") window.cueLoomDirty = dirty;
 
   function localize() {
     lang = $("lang").value;
@@ -216,9 +217,10 @@
     updateDuration();
     seek(jump ? rows[index].start : now);
   }
-  function change(next, position = index, jump = true) {
+  function change(next, position = index, jump = true, name = filename) {
     if (next.length > 10000) throw Object.assign(new Error(), {code:"big"});
-    past.push({rows, index});
+    past.push({rows, index, filename});
+    filename = name;
     if (past.length > 40) past.shift();
     future = [];
     rows = next;
@@ -229,8 +231,8 @@
     pause();
     if (draftChanged()) { fillFields(); return; }
     if (!from.length) return;
-    to.push({rows, index});
-    ({rows, index} = from.pop());
+    to.push({rows, index, filename});
+    ({rows, index, filename} = from.pop());
     refresh();
   }
   function select(i) {
@@ -367,7 +369,7 @@
     pause();
     if (media) {
       URL.revokeObjectURL(media);
-      media = null;
+      media = sourceMedia = null;
       video.removeAttribute("src");
       video.load();
     }
@@ -397,6 +399,7 @@
     if (!file) return;
     e.target.value = "";
     clearMedia();
+    sourceMedia = file;
     media = URL.createObjectURL(file);
     $("art").hidden = true;
     video.hidden = false;
@@ -577,6 +580,15 @@
     if (!mod && e.code === "Space" && !e.target.closest("button")) {
       e.preventDefault();
       if (!e.repeat) toggle();
+    }
+  });
+  CueAI.mount({
+    codec:C, t, getMedia:() => sourceMedia, getRows:() => rows, launch:run,
+    apply(next, sourceName) {
+      resetFilter();
+      const name = sourceName ? sourceName.replace(/\.[^.]+$/, "") + ".srt" : filename;
+      change(next, 0, true, name);
+      notify(t("done"));
     }
   });
   $("lang").value = languages.includes(navigator.language.slice(0, 2)) ? navigator.language.slice(0, 2) : "en";

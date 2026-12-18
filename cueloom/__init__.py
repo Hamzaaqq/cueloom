@@ -6,4 +6,4 @@ __all__ = [
     "Cue", "Finding", "clip", "clock", "concat", "pair", "parse", "render",
     "retime", "review", "timestamp", "wrap",
 ]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

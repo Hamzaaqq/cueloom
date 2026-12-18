@@ -165,3 +165,23 @@ dialog select { flex:1; }
   dialog .row { flex-wrap:wrap; }
   dialog input { flex:1; min-width:80px; }
 }
+#ai { color:var(--pine); background:var(--lime); border-color:#bcd76a; }
+#aiDialog { max-height:90dvh; }
+#aiInputs { border:none; margin:14px 0 0; padding:0; min-width:0; }
+#aiInputs label { font-size:14px; margin:14px 0 5px; }
+#aiInputs label:not(.row) { display:block; }
+#aiInputs select,#aiProgress { width:100%; }
+#aiKeep { min-height:18px; width:18px; height:18px; margin:0; }
+#aiInputs input,#aiProgress { accent-color:var(--green); }
+.aiNote { border-radius:8px; background:#eef5ef; padding:12px; }
+#aiStatus { font-weight:600; color:var(--pine); }
+#aiPreview { max-height:24vh; overflow:auto; margin-bottom:15px; }
+#aiPreview div { display:grid; grid-template-columns:auto 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--line); }
+#aiPreview time { font:12px var(--mono); color:var(--green); padding-top:4px; }
+#aiPreview span { white-space:pre-line; overflow-wrap:anywhere; }
+@media(max-width:570px) {
+  .project { flex-wrap:wrap; }
+  .project h1 { max-width:100%; }
+  #ai svg { display:none; }
+  #ai { margin-inline:3px; }
+}

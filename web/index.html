@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Edit SRT and WebVTT subtitles, adjust timing, and pair two languages directly in your browser. No uploads.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%23163e37%27/%3E%3Cpath d=%27M6 9h20M6 16h12M6 23h16%27 stroke=%27%23dcf77b%27 stroke-width=%273%27/%3E%3C/svg%3E">
   <title>CueLoom · Subtitle studio</title>
   <link rel="stylesheet" href="studio.css">
   <script defer src="core.js"></script>
   <script defer src="languages.js"></script>
+  <script defer src="ai.js"></script>
   <script defer src="studio.js"></script>
 </head>
 <body>
@@ -39,6 +40,7 @@
     <div class="toolbar">
       <button class="plain" id="undo" data-icon="undo" data-label="undo"></button>
       <button class="plain" id="redo" data-icon="redo" data-label="redo"></button>
+      <button id="ai" hidden data-icon="wave" data-t="ai"></button>
       <button id="tools" data-icon="tune" data-t="tools"></button>
     </div>
   </div>
@@ -102,6 +104,44 @@
   <footer><span data-t="privacy"></span><button id="help" class="plain" data-icon="info" data-t="help"></button></footer>
 </main>
 
+<dialog id="aiDialog" aria-labelledby="aiTitle">
+  <div class="row"><h2 id="aiTitle" data-t="aiTitle"></h2><button class="plain close" data-icon="close" data-label="close"></button></div>
+  <fieldset id="aiInputs">
+    <select id="aiMode" data-label="aiTitle">
+      <option value="speech" data-t="speech"></option>
+      <option value="translate" data-t="translate"></option>
+    </select>
+    <div id="aiSpeech">
+      <label for="aiLang" data-t="spoken"></label>
+      <select id="aiLang" dir="ltr">
+        <option value="auto" data-t="auto"></option>
+        <option value="en">English</option><option value="ar">العربية</option>
+        <option value="fr">Français</option><option value="es">Español</option>
+      </select>
+    </div>
+    <div id="aiTranslation">
+      <label for="aiPair" data-t="direction"></label>
+      <select id="aiPair" dir="ltr">
+        <option value="en-ar">English → العربية</option>
+        <option value="ar-en">العربية → English</option>
+        <option value="en-fr">English → Français</option>
+        <option value="fr-en">Français → English</option>
+        <option value="en-es">English → Español</option>
+        <option value="es-en">Español → English</option>
+      </select>
+      <label class="row"><input type="checkbox" id="aiKeep" checked><span data-t="keep"></span></label>
+    </div>
+  </fieldset>
+  <p class="aiNote" data-t="aiNote"></p>
+  <progress hidden id="aiProgress" data-label="computing"></progress>
+  <p role="status" aria-live="polite" id="aiStatus"></p>
+  <div id="aiPreview"></div>
+  <div class="row">
+    <button class="primary" id="aiRun" data-t="aiRun"></button>
+    <button id="aiCancel" hidden data-t="cancel"></button>
+    <button class="primary" id="aiApply" hidden data-t="aiApply"></button>
+  </div>
+</dialog>
 <dialog id="options" aria-labelledby="optionsTitle">
   <div class="row"><h2 id="optionsTitle" data-t="tools"></h2><button class="plain close" data-icon="close" data-label="close"></button></div>
   <div class="tool">

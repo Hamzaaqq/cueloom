@@ -2,6 +2,33 @@
 // The same key order for every locale keeps missing translations visible in review.
 const languages = ["en", "fr", "ar", "es"];
 const messages = {
+  ai: ["AI", "IA", "ذكاء", "IA"],
+  aiTitle: ["AI captions", "Sous-titres par IA", "الترجمة بالذكاء الاصطناعي", "Subtítulos con IA"],
+  speech: ["Transcribe media · Whisper", "Transcrire le média · Whisper", "تفريغ الصوت · Whisper", "Transcribir audio · Whisper"],
+  translate: ["Translate subtitles · OPUS-MT", "Traduire les sous-titres · OPUS-MT", "ترجمة النص · OPUS-MT", "Traducir subtítulos · OPUS-MT"],
+  spoken: ["Spoken language", "Langue parlée", "اللغة المنطوقة", "Idioma hablado"],
+  auto: ["Detect automatically", "Détection automatique", "تحديد تلقائي", "Detección automática"],
+  direction: ["From → To", "Langue source → cible", "لغة المصدر ثم لغة الترجمة", "Idioma de origen → destino"],
+  keep: ["Keep the original above each translation", "Conserver le texte original au-dessus", "إبقاء النص الأصلي فوق الترجمة", "Mantener el original encima de la traducción"],
+  aiNote: [
+    "First use downloads a model from Hugging Face, potentially hundreds of MB. Your files and text stay on this device. Review names and timing before export.",
+    "Le premier usage télécharge un modèle depuis Hugging Face, parfois plusieurs centaines de Mo. Le texte et les fichiers restent ici. Vérifiez les noms et le minutage.",
+    "عند أول استخدام يُنزَّل نموذج من Hugging Face قد يصل حجمه إلى مئات الميغابايت. تبقى الملفات والنصوص على جهازك. راجع الأسماء والتوقيت قبل التصدير.",
+    "El primer uso descarga un modelo de Hugging Face que puede ocupar cientos de MB. Los archivos y el texto se quedan en tu dispositivo. Revisa nombres y tiempos."
+  ],
+  aiRun: ["Generate draft", "Créer un brouillon", "إنشاء مسودة", "Crear borrador"],
+  aiApply: ["Apply draft", "Appliquer", "تطبيق المسودة", "Aplicar borrador"],
+  cancel: ["Cancel", "Annuler", "إلغاء", "Cancelar"],
+  aiFailed: ["Could not run the model. Check your connection and memory, then try a short clip.", "Échec du modèle. Vérifiez la connexion et la mémoire, puis essayez un extrait court.", "تعذر تشغيل النموذج. تحقق من الاتصال والذاكرة وجرب مقطعًا قصيرًا.", "No se pudo ejecutar el modelo. Comprueba la conexión y la memoria y prueba con un clip breve."],
+  addMedia: ["Close this panel and choose Open media first.", "Fermez cette fenêtre et ouvrez un média.", "أغلق النافذة وافتح ملف فيديو أو صوت أولًا.", "Cierra el panel y abre un archivo multimedia."],
+  noSpeech: ["No speech detected. Try another recording or select a language.", "Aucune parole détectée. Changez de fichier ou choisissez la langue.", "لم يتم اكتشاف كلام. جرب تسجيلًا آخر أو حدد اللغة.", "No se detectó voz. Prueba otra grabación o elige un idioma."],
+  audioLimit: ["Use a clip up to 20 minutes and 250 MB.", "Choisissez un extrait de 20 minutes et 250 Mo maximum.", "استخدم ملفًا مدته 20 دقيقة وحجمه 250 ميغابايت كحد أقصى.", "Usa un archivo de hasta 20 minutos y 250 MB."],
+  longAI: ["Split cues over 400 characters before translating.", "Scindez les sous-titres dépassant 400 caractères avant de traduire.", "قسّم المقاطع الأطول من 400 حرف قبل الترجمة.", "Divide los subtítulos de más de 400 caracteres antes de traducir."],
+  changedTrack: ["Track changed. Generate another draft.", "La piste a changé. Relancez la génération.", "تغير المسار. أنشئ مسودة جديدة.", "La pista cambió. Genera otro borrador."],
+  decoding: ["Reading local audio…", "Lecture de l’audio…", "جارٍ قراءة الصوت…", "Leyendo audio…"],
+  model: ["Loading model…", "Chargement du modèle…", "جارٍ تحميل النموذج…", "Cargando modelo…"],
+  computing: ["Processing on this device…", "Traitement sur cet appareil…", "جارٍ المعالجة على جهازك…", "Procesando en tu dispositivo…"],
+  reviewAI: ["Review draft (first 100 shown). Total cues", "Aperçu des 100 premiers. Total", "معاينة أول 100 مقطع. العدد الإجمالي", "Vista previa de los primeros 100. Total"],
   local: ["On this device", "Sur cet appareil", "على جهازك", "En este dispositivo"],
   language: ["Language", "Langue", "اللغة", "Idioma"],
   open: ["Open subtitles", "Ouvrir", "فتح الترجمة", "Abrir"],

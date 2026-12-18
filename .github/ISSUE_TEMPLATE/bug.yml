@@ -11,6 +11,8 @@ body:
       label: Affected component
       options:
         - Browser editor
+        - Windows desktop
+        - AI transcription or translation
         - Python CLI or library
         - Native waveform tool
         - Documentation or translations
