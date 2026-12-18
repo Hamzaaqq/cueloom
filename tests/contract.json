@@ -1,0 +1,21 @@
+{
+  "source": "\ufeffWEBVTT\r\n\r\nchapter-a\r\n00:00.000 --> 00:02.501\r\nHello 👋\r\nمرحبا\r\n\r\n00:02.401 --> 00:04.000\r\nAu revoir !\r\n",
+  "rows": [
+    {"start": 0, "end": 2501, "text": "Hello 👋\nمرحبا"},
+    {"start": 2401, "end": 4000, "text": "Au revoir !"}
+  ],
+  "srt": "1\n00:00:00,000 --> 00:00:02,501\nHello 👋\nمرحبا\n\n2\n00:00:02,401 --> 00:00:04,000\nAu revoir !\n",
+  "findings": [{"cue":2, "code":"overlap", "value":100}],
+  "invalid": [
+    "",
+    "WEBVTT\n",
+    "1\n00:00:60,000 --> 00:01:00,100\nX",
+    "1\n00:00:02,000 --> 00:00:02,000\nX",
+    "1\n00:00:00,000 --> 00:00:02,000\n  ",
+    "1\n00:00:00,000 --> 00:00:02,000\nX\n2\n00:00:03,000 --> 00:00:04,000\nY",
+    "WEBVTT\n\nNOTE a comment\n\n00:00.000 --> 00:01.000\nX",
+    "WEBVTT\n\n00:00.000 --> 00:01.000 align:center\nX",
+    "not a caption\n\n00:00.000 --> 00:01.000\nA",
+    "1\n00:00.000 --> 00:01.000\nX\u0000"
+  ]
+}

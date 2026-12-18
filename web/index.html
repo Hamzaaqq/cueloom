@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; base-uri 'none'; form-action 'none'">
+  <title>CueLoom · Subtitle studio</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="core.js"></script>
+  <script defer src="languages.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand" dir="ltr">
+    <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+      <rect width="36" height="36" rx="11" fill="#163e37"/>
+      <path d="M8 15V9h7M28 15V9h-7M8 21v6h7m13-6v6h-7" fill="none" stroke="#dcf77b" stroke-width="2.3"/>
+      <path d="M13 16h10m-10 4h7" stroke="white" stroke-width="2"/>
+    </svg>CueLoom
+  </div>
+  <span class="local"><i></i><span data-t="local"></span></span>
+  <div class="toolbar">
+    <select id="lang" data-label="language" dir="ltr">
+      <option value="en">English</option><option value="fr">Français</option>
+      <option value="ar">العربية</option><option value="es">Español</option>
+    </select>
+    <button id="open" data-icon="folder" data-t="open"></button>
+    <button id="export" class="primary" data-icon="down" data-t="export"></button>
+  </div>
+</header>
+
+<main>
+  <div class="project">
+    <h1 dir="auto" id="filename"></h1>
+    <span id="demoBadge" data-t="demo" class="chip"></span>
+    <div class="toolbar">
+      <button class="plain" id="undo" data-icon="undo" data-label="undo"></button>
+      <button class="plain" id="redo" data-icon="redo" data-label="redo"></button>
+      <button id="tools" data-icon="tune" data-t="tools"></button>
+    </div>
+  </div>
+  <div class="workspace">
+    <section class="screen">
+      <div class="stage" dir="ltr">
+        <img src="atlas.svg" id="art" alt="">
+        <video playsinline preload="metadata" id="video"></video>
+        <div id="caption" dir="auto"></div>
+        <button id="media" data-icon="film" data-t="media"></button>
+      </div>
+      <div class="controls" dir="ltr">
+        <button id="prev" data-icon="prev" data-label="prev"></button>
+        <button id="play" data-icon="play" data-label="play"></button>
+        <button id="next" data-icon="next" data-label="next"></button>
+        <span id="elapsed"></span><span id="duration"></span>
+        <select id="rate" data-label="rate">
+          <option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+        </select>
+      </div>
+      <div class="track" dir="ltr">
+        <canvas id="timeline" aria-hidden="true"></canvas>
+        <input type="range" id="seek" min="0" value="0" step="1" data-label="seek">
+      </div>
+    </section>
+    <section class="list">
+      <div class="row">
+        <h2 data-t="subtitles"></h2><span id="count"></span>
+        <button id="add" class="plain" data-icon="plus" data-t="add"></button>
+      </div>
+      <div class="row search">
+        <input type="search" id="search" data-label="search">
+        <button id="filter" aria-pressed="false"><span data-t="issues"></span> <b id="issues"></b></button>
+      </div>
+      <div id="rows" tabindex="0" data-label="subtitles" role="region"></div>
+      <div class="row" id="pages" dir="ltr">
+        <button id="back" data-icon="prev" data-label="back"></button>
+        <span id="page"></span>
+        <button id="forward" data-icon="next" data-label="forward"></button>
+      </div>
+    </section>
+    <section class="editor">
+      <div class="row">
+        <h2 data-t="edit"></h2><span class="chip" id="number" dir="ltr"></span>
+        <div class="toolbar">
+          <button id="split" data-t="split" data-icon="split"></button>
+          <button id="merge" data-t="merge" data-icon="merge"></button>
+          <button id="remove" class="plain" data-icon="trash" data-label="remove"></button>
+        </div>
+      </div>
+      <div class="times">
+        <label><span data-t="start"></span><input dir="ltr" id="start" spellcheck="false"></label>
+        <label><span data-t="end"></span><input dir="ltr" id="end" spellcheck="false"></label>
+        <span id="length" dir="ltr"></span>
+      </div>
+      <textarea id="text" dir="auto" rows="2" data-label="text"></textarea>
+      <div class="row info"><span id="warnings" role="status"></span><span id="stats"></span></div>
+    </section>
+  </div>
+  <footer><span data-t="privacy"></span><button id="help" class="plain" data-icon="info" data-t="help"></button></footer>
+</main>
+
+<dialog id="options" aria-labelledby="optionsTitle">
+  <div class="row"><h2 id="optionsTitle" data-t="tools"></h2><button class="plain close" data-icon="close" data-label="close"></button></div>
+  <div class="tool">
+    <label for="offset" data-t="offset"></label>
+    <div class="row"><input type="number" id="offset" value="500" step="1" dir="ltr"><button id="shift" data-t="apply"></button></div>
+  </div>
+  <div class="tool">
+    <label for="width" data-t="wrap"></label>
+    <div class="row"><input type="number" id="width" min="1" max="999" value="42" dir="ltr"><button id="reflow" data-t="apply"></button></div>
+  </div>
+  <div class="tool">
+    <label for="find" data-t="replaceAll"></label>
+    <div class="row"><input id="find" data-label="find"><input id="replacement" data-label="replacement"><button id="replace" data-t="apply"></button></div>
+  </div>
+  <p data-t="pairNote"></p>
+  <button id="pair" data-icon="plus" data-t="pair"></button>
+  <p data-t="waveNote"></p>
+  <button id="wave" data-icon="wave" data-t="wave"></button>
+  <div class="row bottom"><button id="blank" data-t="blank"></button><button id="demo" data-t="demo"></button><button id="detach" data-t="detach"></button></div>
+</dialog>
+<dialog id="download" aria-labelledby="downloadTitle">
+  <div class="row"><h2 id="downloadTitle" data-t="export"></h2><button class="close plain" data-icon="close" data-label="close"></button></div>
+  <p data-t="formats"></p>
+  <div class="row"><select id="format" data-label="format" dir="ltr">
+    <option value="srt">SubRip · .srt</option><option value="vtt">WebVTT · .vtt</option>
+    <option value="txt">Text · .txt</option><option value="json">JSON · .json</option>
+  </select><button id="save" class="primary" data-icon="down" data-t="save"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="row"><h2 id="guideTitle" data-t="help"></h2><button class="close plain" data-icon="close" data-label="close"></button></div>
+  <p data-t="guide"></p><p data-t="guide2"></p><p data-t="guide3"></p>
+</dialog>
+<div id="toast" role="alert" hidden></div>
+<input hidden id="source" type="file" accept=".srt,.vtt">
+<input hidden id="translation" type="file" accept=".srt,.vtt">
+<input hidden id="audio" type="file" accept=".json">
+<input hidden id="movie" type="file" accept="video/*,audio/*">
+</body>
+</html>

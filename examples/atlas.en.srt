@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:03,150
+The first train leaves at sunrise.
+
+2
+00:00:03,300 --> 00:00:06,800
+We cross the valley in silence.
+
+3
+00:00:07,000 --> 00:00:10,500
+Below us, the river turns to gold.
+
+4
+00:00:10,750 --> 00:00:14,100
+A whistle echoes through the hills.
+
+5
+00:00:14,200 --> 00:00:17,700
+My sister points to a blue door.
+
+6
+00:00:18,000 --> 00:00:21,400
+That's where our journey began.

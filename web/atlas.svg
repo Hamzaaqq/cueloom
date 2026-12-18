@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" preserveAspectRatio="xMidYMid slice">
+<title>Morning express crossing a valley</title>
+<defs>
+  <linearGradient id="air" x2="0" y2="1"><stop stop-color="#7bafbe"/><stop offset=".47" stop-color="#f9d4a2"/><stop offset="1" stop-color="#ffae73"/></linearGradient>
+  <linearGradient id="slope" x2=".3" y2="1"><stop stop-color="#436979"/><stop offset="1" stop-color="#203d51"/></linearGradient>
+  <linearGradient id="cliff" x2=".3" y2="1"><stop stop-color="#1c4548"/><stop offset="1" stop-color="#0a2228"/></linearGradient>
+  <g id="tree"><path fill="#133b3e" d="M0 0l-9 32 4-2-10 23 7-2-13 27 18-3v11h6V75l16 2-11-24 6 2-10-26 4 2z"/></g>
+  <g id="car"><path d="M1 0h91v23H1z" fill="#a5382a"/><rect x="1" width="91" height="16" fill="#fff1cb"/><path d="M2 1h90" stroke="#4b4035" stroke-width="4"/><path d="M5 9h84" stroke="#2d4851" stroke-width="7" stroke-dasharray="10 4"/><path d="M6 24h81" stroke="#263b43" stroke-width="5"/></g>
+  <g id="arch"><path fill="#2b4044" d="M0 0h104v230H87V65a35 35 0 0 0-70 0v165H0z"/><path fill="#bf7551" d="M0 0h104v220H98V65a46 46 0 0 0-92 0v155H0z"/><path stroke="#f9bb77" stroke-width="4" fill="none" d="M6 120V65a46 46 0 0 1 92 0"/></g>
+</defs>
+<path fill="url(#air)" d="M0 0h960v500H0z"/>
+<circle cx="660" cy="136" r="83" fill="#ffefb9"/>
+<g fill="#fff2ce" opacity=".74"><path d="M45 85h315l-132-4-40-10-23 5-70 5zM553 119h390l-70-5-46-12-36 5-57 2-15 5zM350 143h202l-110-8zM317 37h201l-81-7-22 4z"/></g>
+<path fill="#ad9391" d="M0 145l106-29 125 63 120-58 59 30 71-65 40 28 35 47 39-13 28 16 91-32 109-51 137 82v337H0z"/>
+<path fill="#f9c896" d="M480 86l42 28 34 47-47-27-21 3 11-9zM351 121l58 30-10 19zM823 81l-52 52 18-31z"/>
+<path fill="#817687" d="M0 140l134 62 94-38 103 67 58-42 56 11 57-28 104 44 53-22 35-3 124-45 142-41v395H0z"/>
+<path fill="#5e6d7c" d="M0 111l190 110 36-4 92 12 33 20 95 20 91-26 79 5 56-25 72-6 105-42 111-10v335H0z"/>
+<path fill="url(#slope)" d="M0 86l163 85 75 64 127 48 157 45 119-37 122-61 71-11 126-80v361H0z"/>
+<path fill="#dd9d74" d="M498 365l62-17-24 16 77 11-170 39 130 19-8 67H316l107-55-51-32 173-38z"/>
+<g transform="translate(98 258)"><use href="#arch"/><use href="#arch" x="104"/><use href="#arch" x="208"/><use href="#arch" x="312"/><use href="#arch" x="416"/><use href="#arch" x="520"/><use href="#arch" x="624"/></g>
+<path stroke="#273f48" stroke-width="10" d="M77 255h770"/><path stroke="#ffc383" stroke-width="3" d="M80 260h740"/>
+<g transform="translate(178 224)"><use href="#car"/><use href="#car" x="95"/><use href="#car" x="190"/><use href="#car" x="285"/><path fill="#c44029" d="M381-1h70l18 6 19 17-8 4h-99z"/><path fill="#fff2cb" d="M382 2h70l15 5 13 11h-98z"/><path fill="#1c4047" d="M450 5h14l11 10h-22zM415 6h26v8h-26zM387 6h19v8h-19z"/><path stroke="#25353d" stroke-width="4" d="M387 25h83"/></g>
+<path fill="url(#cliff)" d="M0 170l157 63 58 49 37 56 72 39 56 82 75 41H0zM960 184l-117 36-84 54-30 54-90 26-119 146h440z"/>
+<g><use href="#tree" transform="translate(57 95) scale(2.3)"/><use href="#tree" x="119" y="151"/><use href="#tree" x="174" y="202"/><use href="#tree" x="210" y="250"/><use href="#tree" x="792" y="185"/><use href="#tree" x="840" y="164"/><use href="#tree" transform="translate(901 67) scale(2.2)"/><use href="#tree" x="744" y="241"/><use href="#tree" x="690" y="282"/></g>
+<path fill="#0a242b" d="M0 277l116 50 78 55 146 19 144 99H0zM960 251l-95 17-133 100-56 21-154 111h438z"/>
+<g fill="none" stroke="#3d5259" stroke-width="3"><path d="M308 82q12 0 18 7 6-10 17-9M286 100q9-1 15 5 2-8 12-9M367 61q8-1 13 4 3-6 13-7"/></g>
+</svg>
