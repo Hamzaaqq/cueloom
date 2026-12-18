@@ -82,6 +82,12 @@ def run(url):
         page.fill("#text", "The first train leaves at sunrise.\nWe cross the valley in silence.")
         page.locator("#text").blur()
         shot("04-edited")
+        # Split at the sentence boundary so each cue shows one line per language.
+        page.locator("#text").evaluate("el => el.setSelectionRange(el.value.indexOf('\\n'), el.value.indexOf('\\n'))")
+        page.click("#split")
+        expect(page.locator(".cue")).to_have_count(2)
+        page.locator(".cue").first.click()
+        shot("04-split")
         page.click("#ai")
         page.select_option("#aiMode", "translate")
         page.select_option("#aiPair", "en-fr")
@@ -92,15 +98,20 @@ def run(url):
         page.click("#aiApply")
         assert "\n" in page.input_value("#text")
         shot("07-final")
+        page.locator(".cue").last.click()
+        shot("07-second")
         page.click("#export")
         page.select_option("#format", "vtt")
         shot("08-export")
         with page.expect_download() as event:
             page.click("#save")
         content = Path(event.value.path()).read_text("utf-8")
-        assert content.startswith("WEBVTT") and "-->" in content
+        assert content.startswith("WEBVTT") and content.count("-->") == 2
         print("Generated", content[:300])
         page.click("#undo")
+        page.locator(".cue").first.click()
+        page.click("#merge")
+        expect(page.locator(".cue")).to_have_count(1)
         # Exercise the remaining directions, including replacement and RTL input.
         for pair, source in [
             ("fr-en", "Le train part demain."),

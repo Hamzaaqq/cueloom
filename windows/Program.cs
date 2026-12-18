@@ -77,6 +77,8 @@ namespace CueLoom
                             "document.querySelectorAll('.cue').length === 6 && !document.getElementById('ai').hidden && " +
                             "document.querySelector('#caption').textContent.includes('sunrise') && typeof Worker === 'function'");
                         if (result != "true") throw new InvalidOperationException("Editor did not initialize.");
+                        if (Environment.GetEnvironmentVariable("CUELOOM_TEST_MODEL") == "1")
+                            await CheckModel(core);
                         Result = 0;
                         Close();
                     }
@@ -85,6 +87,29 @@ namespace CueLoom
                 core.Navigate(Home);
             }
             catch (Exception error) { Fail(error); }
+        }
+
+        // Exercise module workers, model downloads and WASM on the local virtual host.
+        // Only runs against the bundled example in the isolated CI test profile.
+        static async Task CheckModel(CoreWebView2 core)
+        {
+            await core.ExecuteScriptAsync(
+                "document.getElementById('ai').click();" +
+                "document.getElementById('aiPair').value='en-fr';" +
+                "document.getElementById('aiRun').click();");
+            for (int i = 0; i < 180; i++)
+            {
+                await Task.Delay(1000);
+                if (await core.ExecuteScriptAsync("document.getElementById('aiCancel').hidden") != "true")
+                    continue;
+                string done = await core.ExecuteScriptAsync(
+                    "!document.getElementById('aiApply').hidden && " +
+                    "document.getElementById('aiPreview').children.length === 6");
+                if (done == "true") return;
+                var reason = await core.ExecuteScriptAsync("document.getElementById('aiStatus').textContent");
+                throw new InvalidOperationException("Desktop translation failed. " + reason);
+            }
+            throw new TimeoutException("Desktop translation timed out.");
         }
 
         async void ConfirmClose(object sender, FormClosingEventArgs args)

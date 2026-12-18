@@ -21,7 +21,7 @@ Get-ChildItem -Path $pkg -File | Where-Object { $_.Name -match 'LICENSE|NOTICE' 
 }
 Get-ChildItem $out -File -Filter '*.pdb' | Remove-Item
 $process = Start-Process -FilePath "$out/CueLoom.exe" -WorkingDirectory $out -ArgumentList '--smoke-test' -PassThru
-if (!$process.WaitForExit(60000)) {
+if (!$process.WaitForExit(225000)) {
     $process.Kill()
     throw 'WebView2 startup test timed out.'
 }
@@ -30,5 +30,6 @@ if ($process.ExitCode -ne 0) {
     throw "WebView2 startup test failed ($($process.ExitCode))."
 }
 Write-Host 'Windows app opened, displayed six cues and loaded the AI controls.'
+if ($env:CUELOOM_TEST_MODEL -eq '1') { Write-Host 'Translated six sample cues in Windows WebView2.' }
 Compress-Archive -Path "$out/*" -DestinationPath 'build/CueLoom-Windows-x64.zip' -CompressionLevel Optimal
 Get-FileHash 'build/CueLoom-Windows-x64.zip' -Algorithm SHA256

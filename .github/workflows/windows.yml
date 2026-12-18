@@ -22,6 +22,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build, launch and package CueLoom
+        env:
+          CUELOOM_TEST_MODEL: '1'
         shell: pwsh
         run: ./windows/build.ps1
       - uses: actions/upload-artifact@v6

@@ -4,6 +4,10 @@
 
 A **cue** is the text shown between two times. Open a UTF-8 SRT or WebVTT file, or choose **Tools → New track** to start with one editable cue. Use **Open media** to preview a recording. The silent demonstration uses an illustration and a timer.
 
+## Start from speech or translate a track
+
+Use **Open media → AI → Transcribe media** to draft a track from audio. To translate a track, choose **AI → Translate subtitles** and select a language pair. Choose **Generate draft** to download the model and run it locally. Review the preview before applying it. Use **Undo** to restore the previous track. See [AI limits and downloads](ai.md) and [Windows setup](windows.md).
+
 ## Edit a section
 
 Choose a cue to move the playhead to its start. Type the start and end as `00:00:12.500`. The end must follow the start. Click outside the fields to commit your edit. If a field is invalid, correct the value or use Escape while the field has focus.
@@ -40,4 +44,4 @@ The browser stores no project history after the tab closes. Undo holds up to 40 
 
 ## Privacy
 
-The hosted editor downloads its code and illustration from GitHub Pages. Your local media, waveform and subtitles are processed by the browser. The interface has no upload endpoint, analytics or third-party scripts. For disconnected work, extract the [offline ZIP](https://hamzaaqq.github.io/cueloom/CueLoom.zip). Browser extensions, the download folder and your device's sync settings are outside CueLoom's control.
+The hosted editor downloads its code and illustration from GitHub Pages. Your local media, waveform and subtitles are processed by the browser. There is no upload endpoint or analytics. Optional AI tools load the bundled runtime and download models from Hugging Face. The single-file ZIP contains only manual tools. For disconnected work, extract the [offline ZIP](https://hamzaaqq.github.io/cueloom/CueLoom.zip). Browser extensions, the download folder and your device's sync settings are outside CueLoom's control.

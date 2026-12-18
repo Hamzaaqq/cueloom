@@ -12,6 +12,12 @@ Sélectionnez **Français** dans le menu des langues. Pour travailler sans conne
 
 Les deux fichiers doivent contenir le même nombre de sous-titres. L’écart maximal accepté est de 250 ms pour chaque début et chaque fin. Il faut fournir la traduction.
 
+## Transcrire et traduire
+
+Sur le Web ou sous Windows, ouvrez un enregistrement puis choisissez **IA → Transcrire le média**. Pour traduire une piste, choisissez **Traduire les sous-titres**. La traduction fonctionne dans les deux sens entre l’anglais et le français, l’arabe ou l’espagnol. Cliquez sur **Créer un brouillon** et relisez le texte avant de l’appliquer.
+
+Le premier téléchargement d’un modèle peut atteindre plusieurs centaines de mégaoctets. Le traitement se fait sur votre appareil. Limitez chaque enregistrement à 20 minutes et 250 Mo. Le fichier HTML autonome permet les modifications manuelles.
+
 ## Corriger un décalage
 
 Choisissez **Ouvrir** pour charger un fichier SRT ou VTT simple en UTF-8. Ajoutez un enregistrement avec **Ouvrir un média**. Si le texte arrive une demi-seconde trop tôt, appliquez un décalage de `500` ms dans **Outils**. Pour avancer le texte d’une demi-seconde, utilisez `-500`. Une valeur qui produirait un temps négatif est refusée.
