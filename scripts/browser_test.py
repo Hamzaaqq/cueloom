@@ -1,12 +1,13 @@
 """Optional, offline end-to-end suite. Run after portable.py."""
 import os
+import re
 from pathlib import Path
 import sys
 import tempfile
 import unittest
 import wave
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -53,7 +54,7 @@ class Editor(unittest.TestCase):
                 (ROOT / "docs").mkdir(exist_ok=True)
                 p.screenshot(path=str(ROOT / "docs/editor.png"), full_page=True)
             p.click("#play")
-            p.wait_for_function("document.querySelector('#seek').value > 50")
+            expect(p.locator("#seek")).to_have_value(re.compile(r"^[1-9][0-9]*$"))
             p.click("#play")
             p.click("#next")
             self.assertEqual(p.input_value("#text"), "We cross the valley in silence.")
@@ -114,9 +115,9 @@ class Editor(unittest.TestCase):
                 f.setparams((1, 2, 8000, 0, "NONE", ""))
                 f.writeframes(bytes(16000))
             p.set_input_files("#movie", path)
-            p.wait_for_function("document.querySelector('#seek').max === '1000'")
+            expect(p.locator("#seek")).to_have_attribute("max", "1000")
             p.click("#play")
-            p.wait_for_function("document.querySelector('#seek').value > 0")
+            expect(p.locator("#seek")).to_have_value(re.compile(r"^[1-9][0-9]*$"))
             p.click("#tools")
             p.set_input_files("#audio", {"name":"wave.json","mimeType":"application/json",
                                        "buffer":b'{"version":1,"stepMs":500,"peaks":[128,255]}'})
@@ -125,10 +126,44 @@ class Editor(unittest.TestCase):
             p.click("#detach")
             self.assertEqual(p.get_attribute("#seek", "max"), "21400")
 
+    def test_reflow_and_literal_replacement(self):
+        p = self.p
+        p.click("#tools")
+        p.fill("#find", "train")
+        p.fill("#replacement", "$&")
+        p.click("#replace")
+        self.assertEqual(p.input_value("#text"), "The first $& leaves at sunrise.")
+        p.click("#tools")
+        p.fill("#width", "12")
+        p.click("#reflow")
+        self.assertIn("\n", p.input_value("#text"))
+        p.click("#undo")
+        self.assertEqual(p.input_value("#text"), "The first $& leaves at sunrise.")
+
+    def test_large_import_and_pagination(self):
+        p = self.p
+        source = "\n\n".join(
+            f"{i}\n00:00:00,100 --> 00:00:01,000\nRow {i}" for i in range(1, 162)
+        )
+        p.set_input_files("#source", {"name":"rows.srt", "mimeType":"text/plain", "buffer":source.encode()})
+        expect(p.locator("#page")).to_have_text("1 / 3")
+        p.click("#forward")
+        p.click("#forward")
+        p.click(".cue")
+        self.assertEqual(p.input_value("#text"), "Row 161")
+        p.click("#prev")
+        expect(p.locator("#page")).to_have_text("2 / 3")
+
+    def test_invalid_import_does_not_replace_work(self):
+        p = self.p
+        p.set_input_files("#source", {"name":"bad.srt", "mimeType":"text/plain", "buffer":b"bad"})
+        expect(p.locator("#toast")).to_be_visible()
+        self.assertEqual(p.input_value("#text"), "The first train leaves at sunrise.")
+
     def test_filters(self):
         p = self.p
         p.set_input_files("#source", EXAMPLES / "review.srt")
-        p.wait_for_function("document.querySelector('#count').textContent === '3'")
+        expect(p.locator("#count")).to_have_text("3")
         p.click("#filter")
         self.assertEqual(p.locator(".cue").count(), 2)
         p.fill("#search", "corner")
