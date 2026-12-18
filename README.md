@@ -2,15 +2,17 @@
 
 Edit subtitles offline, line up captions with a recording and combine two languages in one track. CueLoom works with plain UTF-8 SRT and WebVTT files. No account or server required.
 
-**[Download the source](https://github.com/Hamzaaqq/cueloom/archive/refs/heads/main.zip)** · [Examples](examples) · [MIT license](LICENSE)
+**[Try the live editor](https://hamzaaqq.github.io/cueloom/)** · **[Download the offline editor](https://hamzaaqq.github.io/cueloom/CueLoom.zip)** · [Download the source](https://github.com/Hamzaaqq/cueloom/archive/refs/heads/main.zip) · [Examples](examples) · [MIT license](LICENSE)
+
+![Desktop editor playing the Atlas Express sample](docs/editor.png)
 
 ## Open the editor
 
-1. Extract the ZIP and double-click `web/index.html` in a modern desktop browser.
+1. Extract the offline ZIP and open `CueLoom.html` in a modern desktop browser. From a source checkout, open `web/index.html`.
 2. Play the silent sample or choose **Open subtitles** and **Open media**.
 3. Select a cue, edit its text or timing, and use **Export** to download the result.
 
-English, French, Arabic and Spanish are built in. Media stays on your device. Export before closing or refreshing the tab.
+English, French, [Arabic](docs/arabic.png) and Spanish are built in. Media stays on your device. Export before closing or refreshing the tab.
 
 ## Run the command line
 

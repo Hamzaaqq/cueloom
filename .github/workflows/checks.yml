@@ -49,3 +49,29 @@ jobs:
             docs/editor.png
             build/arabic.png
           retention-days: 7
+
+  pages:
+    needs: [core, editor]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.repository == 'Hamzaaqq/cueloom'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 scripts/pages.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/pages
+      - uses: actions/deploy-pages@v4
+        id: deployment
