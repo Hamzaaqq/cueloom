@@ -11,3 +11,6 @@ build/
 *.mkv
 *.webm
 *.peaks.json
+web/vendor/
+windows/bin/
+windows/obj/

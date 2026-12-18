@@ -12,7 +12,7 @@ def bundle():
     css = (WEB / "studio.css").read_text(encoding="utf-8")
     page = page.replace('<link rel="stylesheet" href="studio.css">', f"<style>{css}</style>")
     hashes, scripts = [], []
-    for name in ["core", "languages", "studio"]:
+    for name in ["core", "languages", "ai", "studio"]:
         script = (WEB / f"{name}.js").read_text(encoding="utf-8")
         if "</script" in script.lower():
             raise ValueError(f"Unescaped closing script in {name}.js")

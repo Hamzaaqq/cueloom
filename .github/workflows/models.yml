@@ -1,0 +1,35 @@
+name: Local model checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, feature/local-ai]
+    paths:
+      - 'web/**'
+      - 'scripts/runtime.py'
+      - 'scripts/inference_test.py'
+      - '.github/workflows/models.yml'
+permissions:
+  contents: read
+
+jobs:
+  models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python scripts/runtime.py
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get install -y ffmpeg librsvg2-bin
+      - run: python -u scripts/inference_test.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: demo-captures
+          path: build/demo/
+          retention-days: 5
