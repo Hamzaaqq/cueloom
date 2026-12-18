@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose an improvement to an editing workflow.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Give a concrete example, without private files or personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would you know the new behavior worked?
+    validations:
+      required: true

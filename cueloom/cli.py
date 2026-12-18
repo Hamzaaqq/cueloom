@@ -10,6 +10,7 @@ import tempfile
 
 from . import __version__, clip, concat, pair, parse, render, retime, review, timestamp, wrap
 from .core import FORMATS
+from .batch import transform_directory
 
 
 def ratio(value: str) -> Fraction:
@@ -44,11 +45,16 @@ def parser() -> argparse.ArgumentParser:
     check.add_argument("--width", type=int, default=42, help="Longest allowed line (default 42)")
     check.add_argument("--cps", type=int, default=20, help="Maximum characters per second (default 20)")
     edit = common("edit", "Convert, retime, extract and reflow a track")
-    edit.add_argument("--shift-ms", type=int, default=0, help="Signed time offset in milliseconds")
-    edit.add_argument("--scale", type=ratio, default=Fraction(1), help="Multiply times before shifting")
-    edit.add_argument("--clip", nargs=2, metavar=("FROM", "TO"), type=timestamp,
-                      help="Use HH:MM:SS.mmm after retiming, rebased to zero")
-    edit.add_argument("--wrap", type=int, help="Wrap each line at this many characters")
+    batch = commands.add_parser("batch", help="Convert a directory recursively into a new folder")
+    batch.add_argument("source", type=Path, help="Folder of SRT and VTT files")
+    batch.add_argument("destination", type=Path, help="New output folder outside the source")
+    batch.add_argument("-f", "--format", choices=FORMATS, required=True)
+    for cmd in (edit, batch):
+        cmd.add_argument("--shift-ms", type=int, default=0, help="Signed time offset in milliseconds")
+        cmd.add_argument("--scale", type=ratio, default=Fraction(1), help="Multiply times before shifting")
+        cmd.add_argument("--clip", nargs=2, metavar=("FROM", "TO"), type=timestamp,
+                          help="Use HH:MM:SS.mmm after retiming, rebased to zero")
+        cmd.add_argument("--wrap", type=int, help="Wrap each line at this many characters")
     bilingual = common("pair", "Stack two languages using the first track's timing", 2)
     bilingual.add_argument("--tolerance-ms", type=int, default=250)
     join = common("concat", "Combine tracks end to end", "+")
@@ -88,9 +94,24 @@ def write_result(path: str, content: str, force: bool) -> None:
             tmp.unlink(missing_ok=True)
 
 
+def apply_edits(cues, args):
+    cues = retime(cues, args.shift_ms, args.scale)
+    if args.clip:
+        cues = clip(cues, *args.clip)
+    if args.wrap is not None:
+        cues = wrap(cues, args.wrap)
+    return cues
+
+
 def main(argv=None) -> int:
     args = parser().parse_args(argv)
     try:
+        if args.command == "batch":
+            count = transform_directory(
+                args.source, args.destination, args.format, lambda rows: apply_edits(rows, args)
+            )
+            print(f"Converted {count} tracks")
+            return 0
         names = args.input if isinstance(args.input, list) else [args.input]
         if names.count("-") > 1:
             raise ValueError("Only one input may be stdin")
@@ -108,11 +129,7 @@ def main(argv=None) -> int:
                     print(f"#{issue.cue} {issue.code} ({issue.value})")
             return 1 if issues else 0
         if args.command == "edit":
-            cues = retime(cues, args.shift_ms, args.scale)
-            if args.clip:
-                cues = clip(cues, *args.clip)
-            if args.wrap is not None:
-                cues = wrap(cues, args.wrap)
+            cues = apply_edits(cues, args)
         elif args.command == "pair":
             cues = pair(*tracks, tolerance_ms=args.tolerance_ms)
         elif args.command == "concat":

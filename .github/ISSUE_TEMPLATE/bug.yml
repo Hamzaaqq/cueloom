@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible problem with captions, media or the command line.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use invented dialogue only. For sensitive reports, follow SECURITY.md.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected component
+      options:
+        - Browser editor
+        - Python CLI or library
+        - Native waveform tool
+        - Documentation or translations
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and minimal sample
+      description: Include the exact command or sequence of actions with a small, fictional example.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version, operating system and browser or runtime
+    validations:
+      required: true
